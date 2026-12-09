@@ -302,6 +302,27 @@ public abstract class AbstractCopyMemCacheRepository extends AbstractMemCacheRep
 	}
 
 	/**
+	 * Refuse a full read returning no user while users are cached, when allowed: a server answering an empty or cut
+	 * result without error, more likely than a real removal. Called under the cache lock.
+	 *
+	 * @return <code>true</code> when the full read is refused.
+	 */
+	private boolean refuseEmpty(final IamConfiguration configuration,
+			final Map<CacheDataType, Map<String, ? extends ResourceOrg>> fetched, final long now) {
+		if (data == null || !fetched.get(CacheDataType.USER).isEmpty() || data.get(CacheDataType.USER).isEmpty()) {
+			return false;
+		}
+		final var reason = "no user returned while " + data.get(CacheDataType.USER).size() + " are cached";
+		if (refuse(configuration, reason, now)) {
+			return true;
+		}
+		if (emptyReadGuard) {
+			log.warn("Full read of {} accepted after {} retries: {}", configuration.getNode(), refusedReads, reason);
+		}
+		return false;
+	}
+
+	/**
 	 * The scheduled retry of a refused full read, unless a full read was accepted meanwhile.
 	 */
 	private void retryFullRead() {
@@ -417,15 +438,8 @@ public abstract class AbstractCopyMemCacheRepository extends AbstractMemCacheRep
 				}
 				throw e;
 			}
-			if (this.data != null && data.get(CacheDataType.USER).isEmpty() && !this.data.get(CacheDataType.USER).isEmpty()) {
-				// No user anymore: a server answering an empty or cut result without error, more likely than a real removal
-				final var reason = "no user returned while " + this.data.get(CacheDataType.USER).size() + " are cached";
-				if (refuse(configuration, reason, now)) {
-					return this.data;
-				}
-				if (emptyReadGuard) {
-					log.warn("Full read of {} accepted after {} retries: {}", configuration.getNode(), refusedReads, reason);
-				}
+			if (refuseEmpty(configuration, data, now)) {
+				return this.data;
 			}
 			refusedReads = 0;
 			this.data = data;
