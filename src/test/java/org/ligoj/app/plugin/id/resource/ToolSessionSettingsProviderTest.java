@@ -45,6 +45,7 @@ class ToolSessionSettingsProviderTest extends AbstractAppTest {
 
 		// For the cache to be created
 		getUser().findAll();
+		mockApplicationContext();
 	}
 
 	@Autowired
@@ -54,8 +55,7 @@ class ToolSessionSettingsProviderTest extends AbstractAppTest {
 	private ConfigurationResource configuration;
 
 	@SuppressWarnings("unchecked")
-	@BeforeEach
-	void mockApplicationContext() {
+	private void mockApplicationContext() {
 		final ApplicationContext applicationContext = mock(ApplicationContext.class, AdditionalAnswers.delegatesTo(super.applicationContext));
 		SpringUtils.setSharedApplicationContext(applicationContext);
 		doAnswer(invocation -> {

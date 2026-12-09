@@ -134,8 +134,7 @@ public class IdCacheDaoImpl implements IdCacheDao {
 		final CacheCompany entity;
 		if (entities.containsKey(company.getId())) {
 			// Update as needed
-			entity = toCacheCompany(company, entities.get(company.getId()));
-			em.merge(entity);
+			entity = em.merge(toCacheCompany(company, entities.get(company.getId())));
 		} else {
 			entity = toCacheCompany(company, new CacheCompany());
 			em.persist(entity);
@@ -150,8 +149,7 @@ public class IdCacheDaoImpl implements IdCacheDao {
 		final CacheGroup entity;
 		if (entities.containsKey(group.getId())) {
 			// Update as needed
-			entity = toCacheGroup(group, entities.get(group.getId()));
-			em.merge(entity);
+			entity = em.merge(toCacheGroup(group, entities.get(group.getId())));
 		} else {
 			entity = toCacheGroup(group, new CacheGroup());
 			em.persist(entity);
@@ -166,8 +164,7 @@ public class IdCacheDaoImpl implements IdCacheDao {
 		final CacheUser entity;
 		if (entities.containsKey(user.getId())) {
 			// Update as needed
-			entity = toCacheUserInternal(user, entities.get(user.getId()), companies);
-			em.merge(entity);
+			entity = em.merge(toCacheUserInternal(user, entities.get(user.getId()), companies));
 		} else {
 			entity = toCacheUserInternal(user, new CacheUser(), companies);
 			em.persist(entity);

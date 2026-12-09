@@ -67,6 +67,15 @@ public class UserOrgResource extends AbstractOrgResource implements ISessionSett
 	private static final String READ_ONLY = "read-only";
 
 	/**
+	 * Prefix of a custom attribute name.
+	 */
+	private static final String CUSTOM_ATTRIBUTES = "customAttributes.";
+
+	private static final String FIRST_NAME = "firstName";
+
+	private static final String LAST_NAME = "lastName";
+
+	/**
 	 * Name of "group" attribute.
 	 */
 	private static final String GROUP = "group";
@@ -115,8 +124,8 @@ public class UserOrgResource extends AbstractOrgResource implements ISessionSett
 
 	static {
 		ORDERED_COLUMNS.put(USER_KEY, USER_KEY);
-		ORDERED_COLUMNS.put("firstName", "firstName");
-		ORDERED_COLUMNS.put("lastName", "lastName");
+		ORDERED_COLUMNS.put(FIRST_NAME, FIRST_NAME);
+		ORDERED_COLUMNS.put(LAST_NAME, LAST_NAME);
 		ORDERED_COLUMNS.put("mails", "mail");
 		ORDERED_COLUMNS.put(SimpleUser.COMPANY_ALIAS, SimpleUser.COMPANY_ALIAS);
 	}
@@ -174,17 +183,17 @@ public class UserOrgResource extends AbstractOrgResource implements ISessionSett
 		if (name == null) {
 			return null;
 		}
-		if ("firstName".equals(name) || "lastName".equals(name) || "mail".equals(name)) {
+		if (FIRST_NAME.equals(name) || LAST_NAME.equals(name) || "mail".equals(name)) {
 			return name;
 		}
-		if (!name.startsWith("customAttributes.")) {
+		if (!name.startsWith(CUSTOM_ATTRIBUTES)) {
 			return null;
 		}
-		final var attribute = name.substring("customAttributes.".length());
+		final var attribute = name.substring(CUSTOM_ATTRIBUTES.length());
 		final String[] declared;
 		try {
 			declared = getUserRepository().getCustomAttributes();
-		} catch (final RuntimeException re) {
+		} catch (final RuntimeException _) {
 			// No provider to check against
 			return name;
 		}
@@ -685,19 +694,19 @@ public class UserOrgResource extends AbstractOrgResource implements ISessionSett
 		}
 		for (final var attribute : getReadOnlyAttributes()) {
 			final boolean changed = switch (attribute) {
-				case "firstName" -> differs(entry.getFirstName(), stored.getFirstName());
-				case "lastName" -> differs(entry.getLastName(), stored.getLastName());
+				case FIRST_NAME -> differs(entry.getFirstName(), stored.getFirstName());
+				case LAST_NAME -> differs(entry.getLastName(), stored.getLastName());
 				case "company" -> differs(entry.getCompany(), stored.getCompany());
 				case "department" -> differs(entry.getDepartment(), stored.getDepartment());
 				case "localId" -> differs(entry.getLocalId(), stored.getLocalId());
 				case "mail" -> hasMailChange(entry, stored);
-				default -> attribute.startsWith("customAttributes.") && entry.getCustomAttributes() != null
-						&& differs(entry.getCustomAttributes().get(attribute.substring("customAttributes.".length())),
-								stored.getCustomAttributes() == null ? null : stored.getCustomAttributes().get(attribute.substring("customAttributes.".length())));
+				default -> attribute.startsWith(CUSTOM_ATTRIBUTES) && entry.getCustomAttributes() != null
+						&& differs(entry.getCustomAttributes().get(attribute.substring(CUSTOM_ATTRIBUTES.length())),
+								stored.getCustomAttributes() == null ? null : stored.getCustomAttributes().get(attribute.substring(CUSTOM_ATTRIBUTES.length())));
 			};
 			if (changed) {
 				log.info("Update of {} refused: attribute {} is read-only after the creation", entry.getId(), attribute);
-				throw new ValidationJsonException(attribute, "read-only");
+				throw new ValidationJsonException(attribute, READ_ONLY);
 			}
 		}
 	}
@@ -1174,7 +1183,7 @@ public class UserOrgResource extends AbstractOrgResource implements ISessionSett
 		try {
 			// Add the user details when available
 			settings.getUserSettings().put("userDetails", findById(settings.getUserName()));
-		} catch (final ValidationJsonException ve) {
+		} catch (final ValidationJsonException _) {
 			// Ignore this error
 			log.debug("User being authenticated is not defined in primary identity provider ");
 		} catch (final RuntimeException re) {

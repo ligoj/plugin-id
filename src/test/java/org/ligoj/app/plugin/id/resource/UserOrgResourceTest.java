@@ -1093,6 +1093,7 @@ class UserOrgResourceTest extends AbstractAppTest {
 	 *            the optional authorities name
 	 * @return The configured {@link SecurityContext}.
 	 */
+	@Override
 	protected SecurityContext initSpringSecurityContextAdmin(final String user, final GrantedAuthority... authorities) {
 		final var authoritiesAsList = Arrays.asList(authorities);
 		final var userDetails = new RbacUserDetails(user, "N/A", true ,authoritiesAsList);
@@ -1107,6 +1108,7 @@ class UserOrgResourceTest extends AbstractAppTest {
 	 * @return The configured {@link SecurityContext}.
 	 */
 	@SuppressWarnings("unchecked")
+	@Override
 	protected SecurityContext initSpringSecurityContext(final User userDetails) {
 		SecurityContextHolder.clearContext();
 		final var context = mock(SecurityContext.class);

@@ -36,8 +36,7 @@ abstract class AbstractUserBatchResourceTest extends AbstractBatchTest {
 	protected UserOrgResource mockResource;
 
 	@SuppressWarnings("unchecked")
-	@BeforeEach
-	void mockApplicationContext() {
+	private void mockApplicationContext() {
 		final ApplicationContext applicationContext = mock(ApplicationContext.class);
 		SpringUtils.setSharedApplicationContext(applicationContext);
 		mockResource = mock(UserOrgResource.class);
@@ -70,6 +69,7 @@ abstract class AbstractUserBatchResourceTest extends AbstractBatchTest {
 	@BeforeEach
 	void prepareData() throws IOException {
 		persistEntities("csv", new Class<?>[] { DelegateOrg.class }, StandardCharsets.UTF_8);
+		mockApplicationContext();
 	}
 
 }

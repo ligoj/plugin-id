@@ -59,7 +59,7 @@ class TestAbstractPluginIdResourceTest extends AbstractJpaTest {
 	@Test
 	void refreshConfiguration() throws InterruptedException {
 		final var deathCounter = new AtomicInteger();
-		when(TestAbstractPluginIdResourceTest.this.userRepository.getCompanyRepository()).thenAnswer(
+		when(this.userRepository.getCompanyRepository()).thenAnswer(
 				(Answer<ICompanyRepository>) invocation -> {
 					Thread.sleep(200);
 					if (deathCounter.incrementAndGet() > 2) {
@@ -177,7 +177,7 @@ class TestAbstractPluginIdResourceTest extends AbstractJpaTest {
 		doReturn(Collections.singletonList(existing)).when(userResource).findAllBy("mails",
 				"marc.martin@sample.com");
 		doAnswer(invocation -> {
-			TestAbstractPluginIdResourceTest.this.userResource.mergeUser(existing, authUser);
+			this.userResource.mergeUser(existing, authUser);
 			return null;
 		}).when(userResource).mergeUser(existing, authUser);
 		doReturn(authUser).when(userRepository).findOneBy("id", SECONDARY_LOGIN);
@@ -192,7 +192,7 @@ class TestAbstractPluginIdResourceTest extends AbstractJpaTest {
 		doReturn(Collections.emptyList()).when(userResource).findAllBy("mails", "some@where.com");
 		doReturn(null).when(userResource).findByIdNoCache(PRIMARY_LOGIN);
 		doAnswer(invocation -> {
-			TestAbstractPluginIdResourceTest.this.userResource
+			this.userResource
 					.saveOrUpdate((UserOrgEditionVo) invocation.getArguments()[0], true);
 			return null;
 		}).when(userResource).saveOrUpdate(any(), eq(true));
@@ -227,7 +227,7 @@ class TestAbstractPluginIdResourceTest extends AbstractJpaTest {
 		doReturn(existing).when(userResource).findByIdNoCache("mmartin");
 		doReturn(null).when(userResource).findByIdNoCache("mmartin1");
 		doAnswer(invocation -> {
-			TestAbstractPluginIdResourceTest.this.userResource
+			this.userResource
 					.saveOrUpdate((UserOrgEditionVo) invocation.getArguments()[0], true);
 			return null;
 		}).when(userResource).saveOrUpdate(any(), eq(true));
@@ -326,7 +326,7 @@ class TestAbstractPluginIdResourceTest extends AbstractJpaTest {
 		doReturn(Collections.emptyList()).when(userResource).findAllBy("mails", "some@where.com");
 		doReturn(null).when(userResource).findByIdNoCache(PRIMARY_LOGIN);
 		doAnswer(invocation -> {
-			TestAbstractPluginIdResourceTest.this.userResource
+			this.userResource
 					.saveOrUpdate((UserOrgEditionVo) invocation.getArguments()[0], true);
 			return null;
 		}).when(userResource).saveOrUpdate(any(), eq(true));

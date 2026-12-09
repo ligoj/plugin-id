@@ -1,6 +1,5 @@
 package org.ligoj.app.plugin.id.resource;
 
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
@@ -21,7 +20,7 @@ class IdentityParametersTest {
 	 * service, offered on every identity node, never on subscriptions.
 	 */
 	@Test
-	void peopleCustomAttributesIsAServiceParameter() throws IOException {
+	void peopleCustomAttributesIsAServiceParameter() {
 		Assertions.assertEquals("service:id:people-custom-attributes", IdentityResource.PARAMETER_PEOPLE_CUSTOM_ATTRIBUTES);
 		final var row = csvRow("csv/parameter.csv", IdentityResource.PARAMETER_PEOPLE_CUSTOM_ATTRIBUTES);
 		Assertions.assertEquals("service:id", row.get("owner.id"));
@@ -36,7 +35,7 @@ class IdentityParametersTest {
 	 * Attribute names not updatable after creation: a service parameter, node level only.
 	 */
 	@Test
-	void readOnlyAttributesIsAServiceParameter() throws IOException {
+	void readOnlyAttributesIsAServiceParameter() {
 		Assertions.assertEquals("service:id:read-only-attributes", IdentityResource.PARAMETER_READ_ONLY_ATTRIBUTES);
 		final var row = csvRow("csv/parameter.csv", IdentityResource.PARAMETER_READ_ONLY_ATTRIBUTES);
 		Assertions.assertEquals("service:id", row.get("owner.id"));
@@ -55,7 +54,7 @@ class IdentityParametersTest {
 	}
 
 	@Test
-	void csvRowHelperReadsExistingRow() throws IOException {
+	void csvRowHelperReadsExistingRow() {
 		Assertions.assertEquals(List.of("service:id").getFirst(), csvRow("csv/parameter.csv", "service:id:uid-pattern").get("owner.id"));
 	}
 }

@@ -280,7 +280,8 @@ class GroupResourceTest extends AbstractContainerResourceTest {
 	@Test
 	void createAdminRoleNotAdmin() {
 		newSystemRole("ADMIN-ROLE", true);
-		MatcherUtil.assertThrows(Assertions.assertThrows(ValidationJsonException.class, () -> resource.create(newGroup("admin-Role"))),
+		final var group = newGroup("admin-Role");
+		MatcherUtil.assertThrows(Assertions.assertThrows(ValidationJsonException.class, () -> resource.create(group)),
 				"name", "group-admin-role");
 		Mockito.verify(groupRepository, Mockito.never()).create(ArgumentMatchers.anyString(), ArgumentMatchers.anyString());
 	}
