@@ -3,9 +3,12 @@
  */
 package org.ligoj.app.plugin.id.resource;
 
+import lombok.extern.slf4j.Slf4j;
+import org.ligoj.app.dao.ParameterRepository;
 import org.ligoj.app.model.Node;
 import org.ligoj.app.model.Parameter;
 import org.ligoj.app.resource.plugin.AbstractServicePlugin;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
@@ -15,6 +18,7 @@ import java.util.List;
  * The identity service.
  */
 @Component
+@Slf4j
 public class IdentityResource extends AbstractServicePlugin {
 
 	/**
@@ -68,9 +72,25 @@ public class IdentityResource extends AbstractServicePlugin {
 		return SERVICE_KEY;
 	}
 
+	@Autowired
+	private ParameterRepository parameterRepository;
+
 	@Override
 	public List<Class<?>> getInstalledEntities() {
 		return Arrays.asList(Node.class, Parameter.class);
+	}
+
+	/**
+	 * The group of a subscription is read by a database query: its value cannot be a reference to an external secret.
+	 * The plugin data being inserted only, an existing parameter is updated here.
+	 */
+	@Override
+	public void update(final String oldVersion) {
+		parameterRepository.findById(PARAMETER_GROUP).filter(p -> !Boolean.FALSE.equals(p.getAvailableForExternal()))
+				.ifPresent(p -> {
+					log.info("Parameter {} now refuses external values", PARAMETER_GROUP);
+					p.setAvailableForExternal(false);
+				});
 	}
 
 }

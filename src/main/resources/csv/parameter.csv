@@ -1,7 +1,7 @@
-id;mandatory;mode;secured;type;owner.id;defaultValue;mode;availableForSubscription;availableForNode
-service:id:group;TRUE;;FALSE;TEXT;service:id;;;TRUE;FALSE
-service:id:ou;TRUE;CREATE;FALSE;TEXT;service:id;;;TRUE;TRUE
-service:id:parent-group;FALSE;CREATE;FALSE;TEXT;service:id;;;TRUE;TRUE
-service:id:uid-pattern;FALSE;;FALSE;TEXT;service:id;;;FALSE;TRUE
-service:id:people-custom-attributes;FALSE;;FALSE;TEXT;service:id;;;FALSE;TRUE
-service:id:read-only-attributes;FALSE;;FALSE;TEXT;service:id;;;FALSE;TRUE
+id;mandatory;mode;secured;type;owner.id;defaultValue;mode;availableForSubscription;availableForNode;availableForExternal
+service:id:group;TRUE;;FALSE;TEXT;service:id;;;TRUE;FALSE;FALSE
+service:id:ou;TRUE;CREATE;FALSE;TEXT;service:id;;;TRUE;TRUE;
+service:id:parent-group;FALSE;CREATE;FALSE;TEXT;service:id;;;TRUE;TRUE;
+service:id:uid-pattern;FALSE;;FALSE;TEXT;service:id;;;FALSE;TRUE;
+service:id:people-custom-attributes;FALSE;;FALSE;TEXT;service:id;;;FALSE;TRUE;
+service:id:read-only-attributes;FALSE;;FALSE;TEXT;service:id;;;FALSE;TRUE;
