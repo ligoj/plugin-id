@@ -225,6 +225,6 @@ onMounted(() => {
    global `.lj-surface` / `.lj-iconbtn` / `.lj-popmenu` classes. */
 .sname { font-weight: 600; }
 .locked-note { display: flex; align-items: center; gap: 6px; margin: 6px 0 0 8px; font-size: 12px; color: var(--ink-3); }
-.locked-note .v-icon { color: rgb(var(--v-theme-warning)); }
+.locked-note .v-icon { color: rgb(var(--v-theme-warning-text, var(--v-theme-warning))); }
 .dn { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
 </style>

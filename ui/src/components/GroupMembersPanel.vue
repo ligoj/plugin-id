@@ -286,7 +286,7 @@ watch(() => groupName.value, (g) => {
 .member-search { margin-bottom: 14px; }
 
 /* Danger variant of the global ghost icon button (member removal). */
-.remove-danger.lj-iconbtn:hover { background: rgba(var(--v-theme-error), .1); color: rgb(var(--v-theme-error)); }
+.remove-danger.lj-iconbtn:hover { background: rgba(var(--v-theme-error), .1); color: rgb(var(--v-theme-error-text, var(--v-theme-error))); }
 
 /* Cells (shared language with UsersView). */
 .login { display: inline-flex; align-items: center; gap: 8px; }
