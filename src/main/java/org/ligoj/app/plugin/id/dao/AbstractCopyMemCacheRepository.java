@@ -252,6 +252,8 @@ public abstract class AbstractCopyMemCacheRepository extends AbstractMemCacheRep
 
 	private ExpiryPolicy readPolicy() {
 		final var cache = (Cache<?, ?>) cacheManager.getCache(getCacheName()).getNativeCache();
+		// A class literal cannot be parameterized: the typed configuration lookup of JCache is unchecked by design
+		@SuppressWarnings("unchecked")
 		final CompleteConfiguration<?, ?> configuration = cache.getConfiguration(CompleteConfiguration.class);
 		return configuration.getExpiryPolicyFactory().create();
 	}

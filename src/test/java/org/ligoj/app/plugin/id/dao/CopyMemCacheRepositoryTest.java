@@ -233,6 +233,7 @@ class CopyMemCacheRepositoryTest {
 	 * The expiry is fixed when the cache is created: read once, not on each access.
 	 */
 	@Test
+	@SuppressWarnings("unchecked") // A class literal cannot be parameterized
 	void getNextFullReadReadOnce() {
 		repository.getNextFullRead(T);
 		repository.getNextFullRead(T);
